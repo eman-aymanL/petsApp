@@ -1,12 +1,16 @@
 import './global.css';
 import React from 'react';
-import {Text, View} from 'react-native';
+import {
+  SafeAreaProvider,
+  initialWindowMetrics,
+} from 'react-native-safe-area-context';
+import HomeScreen from './src/screens/home/HomeScreen';
 
 function App() {
   return (
-    <View className="flex-1 items-center justify-center bg-white">
-      <Text className="text-2xl font-bold text-blue-500">PetsApp</Text>
-    </View>
+    <SafeAreaProvider initialMetrics={initialWindowMetrics}>
+      <HomeScreen />
+    </SafeAreaProvider>
   );
 }
 
